@@ -113,10 +113,11 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
 <main class="right">
 
 <section id="plan">
-  <h2>My soccer training week, in season</h2>
+  <h2 id="weektitle"></h2>
+  <div class="bar"><div class="seg" id="season" role="group" aria-label="Season"></div></div>
   <ul class="checks" id="days"></ul>
   <p>Warm up 10 min before the hard days. Stop lifts with 2 reps left in the tank. Sleep 9 hours.</p>
-  <p class="soft small">These are the Step 3 numbers. The session below follows the step you pick.</p>
+  <p class="soft small" id="weeknote"></p>
 </section>
 
 <section id="session">
@@ -124,7 +125,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
   <h2 id="title"></h2>
   <p id="blurb"></p>
   <div class="bar"><div class="seg" id="tabs" role="group" aria-label="Session"></div></div>
-  <div class="bar"><div class="seg" id="season" role="group" aria-label="Season"></div><div class="seg" id="stage" role="group" aria-label="Step"></div></div>
+  <div class="bar"><div class="seg" id="stage" role="group" aria-label="Step"></div></div>
   <div class="bar" id="lengthbar"><div class="seg" id="length" role="group" aria-label="Length"></div><span class="soft small" id="mins"></span></div>
   <ul class="checks" id="list"></ul>
   <div class="bar"><button class="go" id="finish" type="button"></button><span class="soft small" id="fin"></span></div>
@@ -370,7 +371,7 @@ S.pickup = { name:'PICKUP', mins:['However long it goes'], off:'However long it 
   { id:'sg', name:'Pickup', dose:'Whatever game is on', cue:'Just play.' },
   { id:'alt', name:'No one to play with?', dose:'15-15s, 2 sets of 8 minutes', cue:'Do these instead. 15 seconds hard, 15 easy, with 3 minutes between sets.', t:'15' }, MOB ] };
 // A day with a session shares its tick with that session's Done button.
-var WEEK = [
+var WEEK = { in: [
   { day:'MON', name:'Recovery, 35 min', s:'recover', what:['20 min easy bike or walk, then stretch hips, groin, hamstrings, ankles'] },
   { day:'TUE', name:'Leg day in the morning, team at night', s:'strong', what:['3 short sprints','Broad jumps 3x3','Squat 4x4','RDL 2x6','Bulgarians 3x6 each leg','Nordics 2x4','Copenhagen planks 2x6 each side','Calf raises'] },
   { day:'WED', name:'Norwegian 4x4, 45 min', s:'engine', what:['4 min hard, 3 min easy, 4 rounds'] },
@@ -378,7 +379,15 @@ var WEEK = [
   { day:'FRI', name:'Speed, 40 min', s:'fast', what:['Hurdle hops and side bounds','3 sprints of 18 yards, all out','2 flying sprints','Cuts, 2 each side','Rest a lot. It should feel fast, not tiring'] },
   { day:'SAT', name:'Off', what:['Eat a lot of carbs'] },
   { day:'SUN', name:'Game', what:[] }
-];
+], off: [
+  { day:'MON', name:'Norwegian 4x4, 45 min', s:'engine', what:['4 min hard, 3 min easy, 4 rounds'] },
+  { day:'TUE', name:'Leg day, 1 hour', s:'strong', what:['3 short sprints','Broad jumps 3x3','Squat 4x5','RDL 3x6','Bulgarians 3x8 each leg','Nordics 3x5','Copenhagen planks 3x8 each side','Calf raises'] },
+  { day:'WED', name:'Upper, 50 min', s:'upper', what:['Pull-ups 4 sets','Overhead press 3x8','Bench 4x5','Rows 4x8 each side','Reverse flies 3x15','Copenhagen planks 2x8 each side','Dead bugs, farmer carries'] },
+  { day:'THU', name:'Easy run, 25 to 45 min', s:'easy', what:['Slow enough to talk the whole time','4 relaxed strides, then stretch'] },
+  { day:'FRI', name:'Speed, 1 hour', s:'fast', what:['Hurdle hops and side bounds','4 sprints of 18 yards, all out','2 flying sprints','Cuts, 2 each side','Step-ups, hip thrusts and single-leg RDLs at home','Rest a lot. It should feel fast, not tiring'] },
+  { day:'SAT', name:'Pickup', s:'pickup', what:['Just play. Starts in week 3'] },
+  { day:'SUN', name:'Off', what:['Rest, eat, sleep'] }
+] };
 var ORDER = ['recover','strong','engine','upper','fast','pickup','easy'];
 function shown() { return ORDER.filter(function (k) { return st.season === 'off' || (k !== 'pickup' && k !== 'easy'); }); }
 var STAGES = { in:['Step 1','Step 2','Step 3','Step 4'], off:['Build','Speed','Sharpen'] };
@@ -437,10 +446,12 @@ function setDone(k, on) {
   save(); render();
 }
 function renderWeek() {
-  var ul = $('days'), wk = weekKey(), L = logged(), ticks = st.ticks[wk] || {};
+  var off = st.season === 'off', ul = $('days'), wk = weekKey(), L = logged(), ticks = st.ticks[wk] || {};
+  $('weektitle').textContent = 'My soccer training week, ' + (off ? 'off-season' : 'in season');
+  $('weeknote').textContent = off ? 'These are the Build numbers, for the first 8 weeks. The session below follows the block you pick.' : 'These are the Step 3 numbers. The session below follows the step you pick.';
   ul.textContent = '';
-  WEEK.forEach(function (d) {
-    var id = 'day-' + d.day, li = el('li'), box = el('input'), mid = el('div'), lab = el('label', '', d.day + ' - ' + d.name);
+  WEEK[st.season].forEach(function (d) {
+    var id = (off ? 'off-' : 'day-') + d.day, li = el('li'), box = el('input'), mid = el('div'), lab = el('label', '', d.day + ' - ' + d.name);
     box.type = 'checkbox'; box.id = lab.htmlFor = id; box.checked = !!(d.s ? L[d.s] : ticks[id]);
     box.onchange = function () {
       if (d.s) { setDone(d.s, box.checked); $(id).focus(); }
