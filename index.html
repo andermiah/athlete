@@ -14,12 +14,14 @@
 @font-face { font-family: Geist; src: url(fonts/Geist.woff2) format("woff2"); font-weight: 400 700; }
 :root { --paper:#fff; --ink:oklch(22% .01 200); --soft:oklch(50% .01 200); --box:oklch(66% .01 200); --line:oklch(92% .004 200); --wash:oklch(96.5% .004 200); --accent:oklch(52% .09 186); color-scheme:light dark; }
 @media (prefers-color-scheme: dark) { :root { --paper:#000; --ink:oklch(95% .004 200); --soft:oklch(70% .008 200); --box:oklch(52% .01 200); --line:oklch(27% .006 200); --wash:oklch(19% .006 200); --accent:oklch(78% .1 186); } }
+html.max { --accent:light-dark(oklch(55% .2 32), oklch(74% .17 45)); }
 *,::before,::after { box-sizing:border-box; }
 html { scrollbar-gutter:stable; }
 body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.55 Geist,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
 h1,h2,h3,p,ul,ol,dl,dd { margin:0; }
 h1,h2,h3 { font-weight:600; text-wrap:balance; }
 h1 { font-size:clamp(2.75rem,11vw,3.75rem); line-height:1; letter-spacing:-.045em; }
+#name { user-select:none; -webkit-user-select:none; touch-action:manipulation; }
 h2 { font-size:1.5rem; line-height:1.2; letter-spacing:-.025em; }
 h3 { font-size:1.0625rem; line-height:1.35; }
 p { max-width:65ch; text-wrap:pretty; }
@@ -102,7 +104,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
 <body>
 <div class="page">
 <header class="left">
-  <h1>Athlete</h1>
+  <h1 id="name">Athlete</h1>
   <p class="lead">Get fast, strong and hard to tire out. Train most days, and make the hard days count.</p>
   <p class="metric"><b id="weeks"></b></p>
   <div class="done" id="chips"></div>
@@ -116,7 +118,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
   <h2 id="weektitle"></h2>
   <div class="bar"><div class="seg" id="season" role="group" aria-label="Season"></div></div>
   <ul class="checks" id="days"></ul>
-  <p>Warm up 10 min before the hard days. Stop lifts with 2 reps left in the tank. Sleep 9 hours.</p>
+  <p id="weekrules"></p>
   <p class="soft small" id="weeknote"></p>
 </section>
 
@@ -387,9 +389,23 @@ var WEEK = { in: [
   { day:'FRI', name:'Speed, 1 hour', s:'fast', what:['Hurdle hops and side bounds','4 sprints of 18 yards, all out','2 flying sprints','Cuts, 2 each side','Step-ups, hip thrusts and single-leg RDLs at home','Rest a lot. It should feel fast, not tiring'] },
   { day:'SAT', name:'Pickup', s:'pickup', what:['Just play. Starts in week 3'] },
   { day:'SUN', name:'Off', what:['Rest, eat, sleep'] }
+], max: [
+  { day:'MON', name:'Heavy legs', s:'strong', what:['Morning:','3 short sprints, all out','Sprint and stop, 4','Squat 5x3, heavy, 3 broad jumps after each set','RDL 3x6','Bulgarians 3x5 each leg, heavy','Nordics 3x5','Copenhagen planks 3x8 each side','Calf raises','Afternoon: 30 min easy bike, stretch'] },
+  { day:'TUE', name:'Engine, then upper', s:'engine', what:['Morning: Norwegian 4x4. 4 min hard, 3 min easy, 4 rounds. Beat last week\'s distance','Afternoon: pull-ups 3 sets, overhead press 3x8, rows 3x8 each side'] },
+  { day:'WED', name:'Easy miles', s:'easy', what:['Morning: 25 min easy run, 4 relaxed strides','Afternoon: 40 min easy bike or swim, then 20 min of hips and ankles','Nap 90 min'] },
+  { day:'THU', name:'Max speed, then power', s:'fast', what:['Morning:','Hurdle hops 3x5','Side bounds 3x4 each side','4 sprints of 18 yards, all out','4 flying sprints, all out','Cuts, 2 each side, then 3 x 5-10-5 shuttle','Reaction cuts, 6','Full rest between reps. Time them and chase your best','Afternoon: step-ups 2x6, hip thrusts 2x8, single-leg RDLs 2x8'] },
+  { day:'FRI', name:'Heavy upper, then intervals', s:'upper', what:['Morning:','Pull-ups 4 sets','Bench 4x4','Overhead press 3x8','Rows 3x8 each side','Reverse flies 3x15','Copenhagen planks 2x8 each side','Dead bugs, farmer carries','Afternoon: 15 sec hard, 15 sec easy, 16 rounds, 2 sets'] },
+  { day:'SAT', name:'Pickup', s:'pickup', what:['Play as long as you can, as hard as you can'] },
+  { day:'SUN', name:'Flush', s:'recover', what:['20 min easy bike or walk, full stretch, side planks','Eat big, nap, in bed early'] }
 ] };
+var RULES = 'Warm up 10 min before the hard days. Stop lifts with 2 reps left in the tank. Sleep 9 hours.';
+var ABOUT = {
+  in: { title:'My soccer training week, in season', rules:RULES, note:'These are the Step 3 numbers. The session below follows the step you pick.' },
+  off: { title:'My soccer training week, off-season', rules:RULES, note:'These are the Build numbers, for the first 8 weeks. The session below follows the block you pick.' },
+  max: { title:'Athletemaxxing', rules:'No team, no games, no excuses. This is your whole job. Warm up 10 min before every hard session. Stop heavy lifts with 1 or 2 reps left. Eat 5 or 6 times a day. Sleep 10 hours, and nap most days.', note:'Get a few good weeks at Step 4 first. Sprints slower two sessions in a row? Drop the afternoons until your speed is back, because more work then makes you slower.' }
+};
 var ORDER = ['recover','strong','engine','upper','fast','pickup','easy'];
-function shown() { return ORDER.filter(function (k) { return st.season === 'off' || (k !== 'pickup' && k !== 'easy'); }); }
+function shown() { return ORDER.filter(function (k) { return st.season !== 'in' || (k !== 'pickup' && k !== 'easy'); }); }
 var STAGES = { in:['Step 1','Step 2','Step 3','Step 4'], off:['Build','Speed','Sharpen'] };
 var KEY = 'athlete-v1', st;
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
@@ -399,19 +415,21 @@ function $(id) { return document.getElementById(id); }
 function iso(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function weekKey() { var d = new Date(); d.setDate(d.getDate() - (d.getDay()+6)%7); return iso(d); }
 function logged() { return st.log[weekKey()] || {}; }
-function stageIndex() { return st.season === 'off' ? 4 + st.block : st.step; }
+// Athletemaxxing has one level, and it uses the Speed doses.
+function stageIndex() { return st.season === 'max' ? 5 : st.season === 'off' ? 4 + st.block : st.step; }
 
 var OFF = [
   ['engine','strong','upper','easy','fast','pickup'],
   ['engine','strong','upper','recover','fast','pickup'],
   ['recover','strong','engine','upper','fast']
 ];
-function weekPlan() { return st.season === 'off' ? OFF[st.block] : st.step ? ['recover','strong','engine','upper','fast'] : ['recover','strong','upper','fast']; }
+var MAX = ['strong','engine','easy','fast','upper','pickup','recover'];
+function weekPlan() { return st.season === 'max' ? MAX : st.season === 'off' ? OFF[st.block] : st.step ? ['recover','strong','engine','upper','fast'] : ['recover','strong','upper','fast']; }
 
 function plan() {
   var d = new Date().getDay(), L = logged(), full = st.step > 0;
-  if (st.season === 'off') {
-    var days = OFF[st.block], k = days[d - 1];
+  if (st.season !== 'in') {
+    var days = weekPlan(), k = days[(d + 6) % 7];
     return k ? [k, 'Today is ' + S[k].name + '.'] : [days[0], d ? 'Off today. Friendly or pickup tomorrow.' : st.block === 2 ? 'Friendly or pickup today.' : 'Off today. ' + S[days[0]].name + ' tomorrow.'];
   }
   if (d === 1) return ['recover','Today is RECOVERY. Barely ran yesterday? Do the 4x4 instead.'];
@@ -446,12 +464,14 @@ function setDone(k, on) {
   save(); render();
 }
 function renderWeek() {
-  var off = st.season === 'off', ul = $('days'), wk = weekKey(), L = logged(), ticks = st.ticks[wk] || {};
-  $('weektitle').textContent = 'My soccer training week, ' + (off ? 'off-season' : 'in season');
-  $('weeknote').textContent = off ? 'These are the Build numbers, for the first 8 weeks. The session below follows the block you pick.' : 'These are the Step 3 numbers. The session below follows the step you pick.';
+  var ul = $('days'), wk = weekKey(), L = logged(), ticks = st.ticks[wk] || {};
+  var about = ABOUT[st.season];
+  $('weektitle').textContent = about.title;
+  $('weekrules').textContent = about.rules;
+  $('weeknote').textContent = about.note;
   ul.textContent = '';
   WEEK[st.season].forEach(function (d) {
-    var id = (off ? 'off-' : 'day-') + d.day, li = el('li'), box = el('input'), mid = el('div'), lab = el('label', '', d.day + ' - ' + d.name);
+    var id = (st.season === 'in' ? 'day' : st.season) + '-' + d.day, li = el('li'), box = el('input'), mid = el('div'), lab = el('label', '', d.day + ' - ' + d.name);
     box.type = 'checkbox'; box.id = lab.htmlFor = id; box.checked = !!(d.s ? L[d.s] : ticks[id]);
     box.onchange = function () {
       if (d.s) { setDone(d.s, box.checked); $(id).focus(); }
@@ -465,14 +485,16 @@ function renderWeek() {
 
 function render() {
   renderWeek();
-  var off = st.season === 'off', i = stageIndex(), s = S[cur], wk = weekKey(), L = logged();
+  var max = st.season === 'max', off = st.season !== 'in', i = stageIndex(), s = S[cur], wk = weekKey(), L = logged();
   if (!s.mins[1]) short = false;
   $('today').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' }) + '. ' + plan()[1];
   $('title').textContent = s.name + (short ? ', short' : '');
   $('blurb').textContent = s.blurb;
   seg('tabs', shown().map(function (k) { return [k, S[k].name]; }), cur, function (v) { cur = v; short = false; });
-  seg('season', [['in','In season'],['off','Off-season']], st.season, function (v) { st.season = v; cur = plan()[0]; short = false; });
-  seg('stage', STAGES[st.season].map(function (n, x) { return [x, n]; }), off ? st.block : st.step, function (v) { if (off) st.block = v; else st.step = v; });
+  document.documentElement.classList.toggle('max', max);
+  seg('season', [['in','In season'],['off','Off-season']].concat(st.maxx ? [['max','Athletemaxxing']] : []), st.season, function (v) { st.season = v; cur = plan()[0]; short = false; });
+  $('stage').hidden = max;
+  if (!max) seg('stage', STAGES[st.season].map(function (n, x) { return [x, n]; }), off ? st.block : st.step, function (v) { if (off) st.block = v; else st.step = v; });
   $('length').hidden = !s.mins[1];
   seg('length', [[false,'Full'],[true,'Short']], short, function (v) { short = v; });
   $('mins').textContent = short ? s.mins[1] + '. Still counts.' : (off ? s.off : s.mins[0]);
@@ -503,6 +525,17 @@ function render() {
   var chips = $('chips'); chips.textContent = '';
   ORDER.forEach(function (k) { if (L[k] || weekPlan().indexOf(k) >= 0) chips.append(el('span', L[k] ? 'yes' : '', S[k].name + (L[k] ? ' done' : ''))); });
 }
+// The secret setting: five quick taps on the name turn it on, and five more hide it.
+var taps = 0, tapped = 0;
+$('name').onclick = function () {
+  var now = Date.now(); taps = now - tapped < 1000 ? taps + 1 : 1; tapped = now;
+  if (taps < 5) return;
+  taps = 0; st.maxx = !st.maxx;
+  if (st.maxx) st.season = 'max'; else if (st.season === 'max') st.season = 'off';
+  cur = plan()[0]; short = false; save(); render();
+  if (navigator.vibrate) navigator.vibrate([80,60,80,60,300]);
+  if (st.maxx) $('plan').scrollIntoView({ behavior:'smooth' });
+};
 $('finish').onclick = function () { setDone(cur, !logged()[cur]); };
 
 // Timer. A segment is { label, s: seconds, hard, turn }.
