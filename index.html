@@ -128,7 +128,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
     <thead><tr><th>Day</th><th>You</th><th>Team</th><th>Why there</th></tr></thead>
     <tbody>
       <tr><th>Mon</th><td><b>RECOVERY</b></td><td></td><td>Loosen up after the game</td></tr>
-      <tr><th>Tue</th><td><b>STRONG</b>, morning</td><td>Evening</td><td>Heavy legs, far from Sunday</td></tr>
+      <tr><th>Tue</th><td><b>STRONG</b>, morning</td><td>Evening</td><td>Leg day: squats, RDLs, Bulgarians</td></tr>
       <tr><th>Wed</th><td><b>4x4</b>, from Step 2</td><td></td><td>Your big engine day</td></tr>
       <tr><th>Thu</th><td><b>UPPER</b>, morning</td><td>Evening</td><td>Saves your legs for team</td></tr>
       <tr><th>Fri</th><td><b>FAST</b></td><td></td><td>Short and sharp, lots of rest</td></tr>
@@ -169,7 +169,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
     <tr><th>1</th><td>Light, 4 reps left in the tank</td><td>70%</td><td>Jog and stop</td></tr>
     <tr><th>2</th><td>3 reps left</td><td>85%</td><td>45 degrees</td></tr>
     <tr><th>3</th><td>2 reps left</td><td>All out</td><td>90 degrees, plus reacting</td></tr>
-    <tr><th>4</th><td>Heavier, 2 reps left</td><td>All out, more top speed</td><td>More reps</td></tr>
+    <tr><th>4</th><td>Heavy, 1 to 2 reps left</td><td>All out, more top speed</td><td>More reps</td></tr>
   </tbody></table></div>
   <p><b>Move up</b> after two good weeks, if it felt smooth and your legs were normal the next morning. If not, stay a bit longer.</p>
   <p><b>After Step 4,</b> add one thing at a time: a little weight, one more sprint, or a bigger jump. Every 4th week, cut the sets in half.</p>
@@ -317,15 +317,13 @@ var S = {
     { id:'hm', name:'Hamstring stretch', dose:'1 minute each side', cue:'Easy pull, no bouncing.', q:'hamstring stretch' },
     { id:'an', name:'Ankle rocks', dose:'2 x 10 each side', cue:'Knee over your toes, heel down.', q:'knee to wall ankle mobility' },
     { id:'sd', name:'Side plank', dose:'2 x 30 seconds each side', cue:'Straight line, hips up.', q:'side plank technique' } ] },
-  strong: { name:'STRONG', mins:['About 50 minutes','About 25 minutes'], off:'About an hour', blurb:'Home gym. Do the sprints outside first.', items:[ WARM,
+  strong: { name:'STRONG', mins:['About 50 minutes','About 25 minutes'], off:'About an hour', blurb:'Leg day, in your home gym. Do the sprints outside first.', items:[ WARM,
     { id:'sp', name:'Short sprints', dose:['3 at 70%','3 at 85%','3 all out','3 all out','3 all out','3 all out','3 all out'], cue:"About 12 yards. Walk back and go again when you feel fresh. No room? Do 3 x 3 squat jumps.", q:'sprint acceleration technique', short:1 },
     { id:'st', name:'Sprint and stop', dose:['2, jog in, stop in 5 steps','3, stop in 5 steps','3, stop in 4 steps','4, stop in 4 steps','4, stop in 4 steps','4, stop in 3 steps','3, stop in 3 steps'], cue:'Hips down, quick short steps.', q:'deceleration training soccer' },
     { id:'bj', name:'Broad jump', dose:['2 x 3, easy','3 x 3, easy','3 x 3','3 x 3','3 x 3','3 after each squat set','2 x 3'], cue:'Jump far, land quiet.', q:'broad jump technique', rest:60 },
-    { id:'sq', name:'Squat', dose:['2 x 5, 4 reps left','3 x 5, 3 reps left','3 x 5, 2 reps left','4 x 4, 2 reps left','4 x 5, 2 reps left','4 x 4, 2 reps left','2 x 4, 2 reps left'], cue:'Safeties on. Down slow, up fast.', q:'barbell back squat technique', w:1, short:1, rest:150 },
+    { id:'sq', name:'Heavy squat', dose:['2 x 5, 4 reps left','3 x 5, 3 reps left','4 x 4, 2 reps left','5 x 3, 1 to 2 reps left','4 x 5, 2 reps left','5 x 3, 1 to 2 reps left','3 x 3, 2 reps left'], cue:'Do 3 or 4 lighter sets first. Safeties on. Down slow, up fast.', q:'barbell back squat technique', w:1, short:1, rest:180 },
     { id:'rdl', name:'Romanian deadlift', dose:['2 x 6, 4 reps left','2 x 6, 3 reps left','2 x 6, 2 reps left','3 x 6, 2 reps left','3 x 6, 2 reps left','3 x 6, 2 reps left','2 x 5, 2 reps left'], cue:'Push your hips back, keep your back flat.', q:'romanian deadlift technique', w:1, short:1, rest:120 },
-    { id:'ss', name:'Split squat', dose:[null,null,null,null,'3 x 6 each leg','2 x 6 each leg',null], cue:'Dumbbells at your sides.', q:'dumbbell split squat technique', w:1, rest:60 },
-    { id:'bp', name:'Bench press', dose:['2 x 6, 4 reps left','2 x 6, 3 reps left','3 x 6, 2 reps left','3 x 6, 2 reps left','2 x 6, 2 reps left','2 x 6, 2 reps left','2 x 6, 2 reps left'], cue:'Safeties on. Go back and forth with rows.', q:'bench press technique', w:1, rest:60 },
-    { id:'row', name:'One-arm row', dose:['2 x 8 each side','2 x 8 each side','3 x 8 each side','3 x 8 each side','2 x 8 each side','2 x 8 each side','2 x 8 each side'], cue:'Pull your elbow to your hip.', q:'one arm dumbbell row technique', w:1, short:1, rest:60 },
+    { id:'ss', name:'Bulgarian split squat', dose:['2 x 6 each leg, 4 reps left','2 x 6 each leg, 3 reps left','3 x 6 each leg, 2 reps left','3 x 5 each leg, heavier','3 x 8 each leg, 2 reps left','3 x 5 each leg, heavier','2 x 5 each leg, 2 reps left'], cue:'Back foot on the bench, dumbbells at your sides. When the 50s get easy, use the bar.', q:'bulgarian split squat technique', w:1, short:1, rest:90 },
     { id:'nc', name:'Nordic curl', dose:['1 x 3','2 x 3','2 x 4','2 x 5','3 x 5','3 x 5','2 x 4'], cue:"Feet under a heavy bar that can't roll. Fall slow, catch yourself.", q:'nordic hamstring curl barbell', rest:60 },
     { id:'cp', name:'Copenhagen plank', dose:['1 x 5 each side','2 x 5 each side','2 x 6 each side','2 x 8 each side','3 x 8 each side','3 x 8 each side','2 x 6 each side'], cue:'Side plank with your top knee on the bench. Lift your hips.', q:'copenhagen plank bent knee' },
     { id:'cr', name:'Calf raises', dose:['1 x 12 straight leg, 1 x 12 bent','2 x 10 straight leg, 2 x 10 bent','2 x 12 straight leg, 2 x 12 bent','2 x 12 straight leg, 2 x 12 bent','3 x 10 straight leg, 3 x 10 bent','2 x 12 straight leg, 2 x 12 bent','1 x 12 straight leg, 1 x 12 bent'], cue:'All the way up, all the way down.', q:'single leg calf raise straight and bent knee' } ] },
@@ -342,10 +340,11 @@ var S = {
   engine: { name:'4x4', mins:['About 45 minutes'], off:'About 45 minutes', blurb:'The Norwegian 4x4. Run it, or use a bike or rower if your legs are cooked.', items:[ WARM,
     { id:'n4', name:'Norwegian 4x4', dose:['3 rounds: 3 minutes hard, 3 easy','3 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','3 rounds: 4 minutes hard, 3 easy'], cue:"Hard means you can only get a few words out, but you could keep the same pace for every round. Easy is a slow jog. If you wear a strap, aim for 90 to 95% of your max.", q:'norwegian 4x4 interval training', t:'444' },
     { id:'cd', name:'Cool down', dose:'5 to 8 minutes', cue:'Jog, then walk.' }, MOB ] },
-  upper: { name:'UPPER', mins:['About 25 minutes'], off:'About 35 minutes', blurb:'Home, or Planet Fitness if you want the pulldown machine.', items:[
+  upper: { name:'UPPER', mins:['About 40 minutes'], off:'About 50 minutes', blurb:'Home, or Planet Fitness if you want the pulldown machine.', items:[
     { id:'pu', name:'Pull-ups or pulldowns', dose:['2 sets, 4 reps left','2 sets, 3 reps left','2 sets, 2 reps left','3 sets, 2 reps left','4 sets, 2 reps left','4 sets, 2 reps left','2 sets, 2 reps left'], cue:'All the way down, chest up.', q:'pull up technique', rest:90 },
     { id:'op', name:'Overhead press', dose:['2 x 8','2 x 8','2 x 8','3 x 8','3 x 8','3 x 8','2 x 8'], cue:"Squeeze your glutes. Don't lean back.", q:'dumbbell overhead press technique', w:1, rest:60 },
-    { id:'ip', name:'Dumbbell bench', dose:['2 x 10','2 x 10','2 x 10','2 x 10','3 x 10','3 x 10','2 x 10'], cue:'Down slow, up fast.', q:'dumbbell bench press technique', w:1, rest:60 },
+    { id:'bp', name:'Bench press', dose:['2 x 6, 4 reps left','3 x 6, 3 reps left','3 x 5, 2 reps left','4 x 4, 2 reps left','4 x 5, 2 reps left','4 x 4, 2 reps left','2 x 5, 2 reps left'], cue:'Safeties on. Down slow, up fast.', q:'bench press technique', w:1, rest:120 },
+    { id:'row', name:'One-arm row', dose:['2 x 8 each side','2 x 8 each side','3 x 8 each side','3 x 8 each side','4 x 8 each side','3 x 8 each side','2 x 8 each side'], cue:'Pull your elbow to your hip.', q:'one arm dumbbell row technique', w:1, rest:60 },
     { id:'rf', name:'Reverse fly', dose:['2 x 12','2 x 12','2 x 12','2 x 15','3 x 15','3 x 15','2 x 12'], cue:'Go light.', q:'dumbbell reverse fly technique', rest:60 },
     { id:'db', name:'Dead bug', dose:'2 x 8 each side', cue:'Low back stays on the floor.', q:'dead bug exercise' },
     { id:'ca', name:'Farmer carry', dose:'3 trips', cue:'Heavy dumbbells, walk tall.', q:'farmer carry technique', rest:60 } ] },
