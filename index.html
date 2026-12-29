@@ -109,7 +109,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
   <p class="metric"><b id="weeks"></b></p>
   <div class="done" id="chips"></div>
   <nav aria-label="Sections">
-    <a href="#plan">My week</a><a href="#session">Session</a><a href="#week">Why this order</a><a href="#odd">Weird weeks</a><a href="#steps">Steps</a><a href="#weights">Weights</a><a href="#warm">Warm-up</a><a href="#move">Moving well</a><a href="#off">Off-season</a><a href="#food">Food</a><a href="#sleep">Sleep</a><a href="#system">Actually doing it</a><a href="#why">Is this legit?</a><a href="#phone">On your phone</a>
+    <a href="#plan">My week</a><a href="#session">Session</a><a href="#week">Why this order</a><a href="#odd">Weird weeks</a><a href="#steps">Steps</a><a href="#weights">Weights</a><a href="#warm">Warm-up</a><a href="#move">Moving well</a><a href="#off">Off-season</a><a href="#food">Food</a><a href="#sleep">Sleep</a><a href="#system">Actually doing it</a><a href="#why">Is this legit?</a>
   </nav>
 </header>
 <main class="right">
@@ -244,16 +244,15 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
 
 <section id="food">
   <h2>Food</h2>
-  <p>No counting. Just have some defaults.</p>
+  <p>Rough daily targets. Eat what you like to hit them.</p>
   <ul>
-    <li><b>Eat 4 times a day.</b> A palm or two of protein each time.</li>
-    <li><b>Carbs per meal:</b> 1 to 2 fists on off days, 2 to 3 on training days, 3 to 4 the day before, day of and day after a game.</li>
-    <li><b>Same breakfast every day:</b> Greek yogurt, oats, banana, milk.</li>
-    <li><b>Keep backup food in your bag:</b> chocolate milk, a sandwich, fruit.</li>
-    <li><b>Game day:</b> a normal meal 3 to 4 hours before, a banana at half, a real meal after.</li>
-    <li><b>Creatine,</b> 3 to 5 g a day. Get one that's tested for sport. You can skip most other supplements.</li>
+    <li><b>Calories:</b> about 2,800 to 3,200. Go higher on hard days, and higher again if you train twice a day.</li>
+    <li><b>Protein:</b> 120 to 160 g.</li>
+    <li><b>Carbs:</b> more on hard days, and the most around games.</li>
+    <li><b>Fruit and vegetables:</b> every day.</li>
+    <li><b>Water:</b> drink through the day, and more when you sweat.</li>
   </ul>
-  <p><b>Weight:</b> somewhere around 160 to 165 lb and 10 to 13% body fat would be a solid build. It's a rough guess, so don't chase it. Gain slowly, half a pound a week at most. If you feel slower, stop. Don't diet.</p>
+  <p><b>Weight:</b> somewhere around 160 to 165 lb and 10 to 13% body fat would be a solid build. It's a rough guess, so don't chase it. Gain slowly, half a pound a week at most. Losing weight without trying? Eat more. If you feel slower, stop gaining. Don't diet.</p>
 </section>
 
 <section id="sleep">
@@ -300,17 +299,6 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
   </ul></details>
 </section>
 
-<section id="phone">
-  <h2>On your phone</h2>
-  <ul>
-    <li><b>iPhone:</b> open this in Safari, tap Share, then Add to Home Screen.</li>
-    <li><b>Android:</b> open it in Chrome, tap the menu, then Add to Home screen.</li>
-    <li>It opens like an app and works with no signal after the first time.</li>
-    <li><b>Turn silent mode off,</b> or an iPhone won't play the beeps. Your music keeps playing under them.</li>
-    <li>Keep this page open while the timer runs. The screen should stay on by itself.</li>
-  </ul>
-  <button class="tbtn" id="hear" type="button">Hear the beeps</button> <span class="soft small" id="hearing" aria-live="polite"></span>
-</section>
 </main>
 </div>
 
@@ -379,7 +367,7 @@ var WEEK = { in: [
   { day:'WED', name:'Norwegian 4x4, 45 min', s:'engine', what:['4 min hard, 3 min easy, 4 rounds'] },
   { day:'THU', name:'Upper in the morning, team at night', s:'upper', what:['Pull-ups 2 sets','Overhead press 2x8','Bench 3x5','Rows 3x8 each side','Reverse flies 2x12','Dead bugs, farmer carries'] },
   { day:'FRI', name:'Speed, 40 min', s:'fast', what:['Hurdle hops and side bounds','3 sprints of 18 yards, all out','2 flying sprints','Cuts, 2 each side','Rest a lot. It should feel fast, not tiring'] },
-  { day:'SAT', name:'Off', what:['Eat a lot of carbs'] },
+  { day:'SAT', name:'Off', what:['Rest up for the game'] },
   { day:'SUN', name:'Game', what:[] }
 ], off: [
   { day:'MON', name:'Norwegian 4x4, 45 min', s:'engine', what:['4 min hard, 3 min easy, 4 rounds'] },
@@ -402,7 +390,7 @@ var RULES = 'Warm up 10 min before the hard days. Stop lifts with 2 reps left in
 var ABOUT = {
   in: { title:'My soccer training week, in season', rules:RULES, note:'These are the Step 3 numbers. The session below follows the step you pick.' },
   off: { title:'My soccer training week, off-season', rules:RULES, note:'These are the Build numbers, for the first 8 weeks. The session below follows the block you pick.' },
-  max: { title:'Athletemaxxing', rules:'No team, no games, no excuses. This is your whole job. Warm up 10 min before every hard session. Stop heavy lifts with 1 or 2 reps left. Eat 5 or 6 times a day. Sleep 10 hours, and nap most days.', note:'Get a few good weeks at Step 4 first. Sprints slower two sessions in a row? Drop the afternoons until your speed is back, because more work then makes you slower.' }
+  max: { title:'Athletemaxxing', rules:'No team, no games, no excuses. This is your whole job. Warm up 10 min before every hard session. Stop heavy lifts with 1 or 2 reps left. Eat enough to keep your weight up. Sleep 10 hours, and nap most days.', note:'Get a few good weeks at Step 4 first. Sprints slower two sessions in a row? Drop the afternoons until your speed is back, because more work then makes you slower.' }
 };
 var ORDER = ['recover','strong','engine','upper','fast','pickup','easy'];
 function shown() { return ORDER.filter(function (k) { return st.season !== 'in' || (k !== 'pickup' && k !== 'easy'); }); }
@@ -652,14 +640,6 @@ document.addEventListener('visibilitychange', function () {
   if (run) { keepAwake(); if (!run.paused) run.c.resume(); } else if (weekKey() + new Date().getDay() !== openedOn) { location.reload(); }
 });
 var openedOn = weekKey() + new Date().getDay();
-$('hear').onclick = function () {
-  var c = audio(), b = this, say = $('hearing'); b.disabled = true;
-  SOUND.count(c, 3.2); SOUND.go(c, 3.2); SOUND.easy(c, 6); SOUND.end(c, 9);
-  say.textContent = '3, 2, 1, go';
-  setTimeout(function () { say.textContent = 'Ease off'; }, 5800);
-  setTimeout(function () { say.textContent = 'All done'; }, 8800);
-  setTimeout(function () { say.textContent = ''; b.disabled = false; c.close(); }, 11000);
-};
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 render();
 </script>
