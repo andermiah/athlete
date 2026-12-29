@@ -458,20 +458,25 @@ function segments(kind, i) {
 }
 
 var run = null, lock = null;
-function tone(c, at, len, from, to, vol) {
-  var o = c.createOscillator(), g = c.createGain();
-  o.type = 'square'; o.frequency.setValueAtTime(from, at); if (to) o.frequency.linearRampToValueAtTime(to, at + len);
-  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol || .6, at + .01); g.gain.setValueAtTime(vol || .6, at + len - .03); g.gain.linearRampToValueAtTime(0, at + len);
-  o.connect(g).connect(c.destination); o.start(at); o.stop(at + len);
+// Soft tones: a low sine with a little octave on top, so a phone speaker can still carry it, and a slow fade in and out.
+function tone(c, at, len, from, to) {
+  var g = c.createGain(), fade = Math.min(.12, len / 2);
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .03); g.gain.setValueAtTime(1, at + len - fade); g.gain.linearRampToValueAtTime(0, at + len);
+  g.connect(c.destination);
+  [[1,.65],[2,.2]].forEach(function (h) {
+    var o = c.createOscillator(), v = c.createGain(); v.gain.value = h[1];
+    o.frequency.setValueAtTime(from * h[0], at); if (to) o.frequency.linearRampToValueAtTime(to * h[0], at + len);
+    o.connect(v).connect(g); o.start(at); o.stop(at + len);
+  });
 }
 var SOUND = {
-  count: function (c, at) { [3,2,1].forEach(function (n) { tone(c, at - n, .15, 1000); }); },
-  go: function (c, at) { tone(c, at, 1.2, 1600); },
-  easy: function (c, at) { tone(c, at, .45, 800, 700); tone(c, at + .55, .8, 560, 420); },
-  minute: function (c, at) { tone(c, at, .12, 1200); tone(c, at + .2, .12, 1200); },
-  left: function (c, at) { tone(c, at, .5, 1600); },
-  right: function (c, at) { tone(c, at, .18, 1600); tone(c, at + .28, .18, 1600); },
-  end: function (c, at) { [0,.5,1].forEach(function (x) { tone(c, at + x, .35, 1600); }); }
+  count: function (c, at) { [3,2,1].forEach(function (n) { tone(c, at - n, .25, 440); }); },
+  go: function (c, at) { tone(c, at, 1.4, 660); },
+  easy: function (c, at) { tone(c, at, .5, 494); tone(c, at + .55, .9, 370); },
+  minute: function (c, at) { tone(c, at, .2, 523); tone(c, at + .3, .2, 523); },
+  left: function (c, at) { tone(c, at, .6, 587); },
+  right: function (c, at) { tone(c, at, .22, 587); tone(c, at + .32, .22, 587); },
+  end: function (c, at) { tone(c, at, .35, 440); tone(c, at + .4, .35, 554); tone(c, at + .8, .7, 660); }
 };
 function audio() { var A = window.AudioContext || window.webkitAudioContext, c = new A(); c.resume(); return c; }
 
