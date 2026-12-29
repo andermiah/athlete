@@ -172,7 +172,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
     <tr><th>4</th><td>Heavy, 1 to 2 reps left</td><td>All out, more top speed</td><td>More reps</td></tr>
   </tbody></table></div>
   <p><b>Move up</b> after two good weeks, if it felt smooth and your legs were normal the next morning. If not, stay a bit longer.</p>
-  <p><b>After Step 4,</b> add one thing at a time: a little weight, one more sprint, or a bigger jump. Every 4th week, cut the sets in half.</p>
+  <p><b>After Step 4,</b> add one thing at a time: a little weight, one more sprint, or a bigger jump. Feeling beat up? Cut your sets in half for a week, but keep the weight and the speed.</p>
 </section>
 
 <section id="weights">
@@ -218,17 +218,16 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
     <tr><th>Mon</th><td>4x4</td><td>4x4</td><td>RECOVERY</td></tr>
     <tr><th>Tue</th><td><b>STRONG</b></td><td><b>STRONG</b></td><td><b>STRONG</b></td></tr>
     <tr><th>Wed</th><td>UPPER</td><td>UPPER</td><td>4x4</td></tr>
-    <tr><th>Thu</th><td>RECOVERY</td><td>RECOVERY</td><td>UPPER</td></tr>
+    <tr><th>Thu</th><td>EASY run</td><td>RECOVERY</td><td>UPPER</td></tr>
     <tr><th>Fri</th><td><b>FAST</b></td><td><b>FAST</b></td><td><b>FAST</b></td></tr>
-    <tr><th>Sat</th><td>EASY run</td><td>Pickup or EASY run</td><td>Off</td></tr>
+    <tr><th>Sat</th><td>PICKUP, from week 3</td><td>PICKUP</td><td>Off</td></tr>
     <tr><th>Sun</th><td>Off</td><td>Off</td><td>Friendly or pickup</td></tr>
   </tbody></table></div>
   <ul>
-    <li><b>Can't do it all?</b> Keep them in this order: STRONG, FAST, 4x4, UPPER, EASY.</li>
+    <li><b>Can't do it all?</b> Keep them in this order: STRONG, FAST, 4x4, PICKUP, UPPER, EASY.</li>
     <li>Go light for the first two weeks of Build: 2 sets of everything.</li>
-    <li>Four weeks into Build and feeling good? Make Saturday a second 4x4.</li>
     <li>Never got to Step 3 in season? Do Steps 1 to 3 first.</li>
-    <li>The week before games start, do half the sets but stay fast.</li>
+    <li>For the last two weeks before games, do half the sets but stay fast and heavy.</li>
   </ul>
 </section>
 
@@ -275,12 +274,17 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
   <details><summary>What has real evidence</summary><ul>
     <li><b>4x4:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/11689745/">19 good youth players</a> did it twice a week for 8 weeks. They got a lot fitter and ran about 20% more in games. Small study, though, and other hard intervals work about as well.</li>
     <li><b>Lifting once a week in season:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/21873897/">14 pros</a> kept their preseason gains on one session a week. They lost some on one every two weeks.</li>
-    <li><b>Heavy legs for speed:</b> the best soccer evidence for short sprints, though it isn't rock solid.</li>
+    <li><b>Heavy legs:</b> strength training has the best soccer evidence for short sprints. Across 15 studies, the athletes whose squats went up the most also got faster. In top pros, lifting alone didn't clearly do it, so you sprint and jump too.</li>
+    <li><b>Stopping 1 to 3 reps short:</b> you get just as strong, and you're less wrecked for team.</li>
+    <li><b>Copenhagen planks:</b> groin problems dropped by about 40% in a study of 652 players.</li>
+    <li><b>Cardio away from lifting:</b> doing both together costs you some power, so the 4x4 gets its own day.</li>
     <li><b>Reacting:</b> planned cone drills don't train it, so you need something to react to.</li>
     <li><b>Warming up:</b> the <a href="https://pubmed.ncbi.nlm.nih.gov/26378030/">FIFA 11+ warm-up</a> cut injuries by 46% in college men. This one borrows from it but isn't the same.</li>
   </ul></details>
   <details><summary>What's a judgment call</summary><ul>
     <li>The steps, the number of weeks, and the "3 sprints counts" rule.</li>
+    <li>Bulgarians. Single-leg work makes sense for soccer, but the research didn't test them on their own.</li>
+    <li>Which day each session goes on. It follows how teams usually do it.</li>
     <li>Having the phone call your cuts. It beats knowing the direction, but a real person is better.</li>
   </ul></details>
 </section>
@@ -336,7 +340,7 @@ var S = {
     { id:'re', name:'Reaction cuts', dose:[null,null,'4 reps','4 reps','4 reps','6 reps','6 reps'], cue:"With a friend: mirror drill, they move and you stay with them. Alone: start 10 yards from your phone, run at it, and cut the way it calls.", q:'mirror drill agility soccer', t:'react' },
     { id:'ff', name:'15-15 intervals', dose:['4 rounds, not too hard','8 rounds','8 rounds','8 rounds',null,null,null], cue:'15 seconds hard, 15 seconds easy. Did the 4x4 this week? Skip these.', t:'15' },
     { id:'pw', name:'Leg lifts at home', dose:[null,null,null,null,'Step-ups 3 x 6, hip thrusts 3 x 8, single-leg RDLs 2 x 8','Step-ups 2 x 6, hip thrusts 2 x 8, single-leg RDLs 2 x 8',null], cue:'2 reps left on each. Drive up fast.', q:'dumbbell step up hip thrust single leg rdl', rest:90 },
-    { id:'rs', name:'Repeat sprints', dose:[null,null,null,null,null,null,'2 sets of 5'], cue:'Goal line to the edge of the box and back. Sprint on every long beep.', t:'rs' }, MOB ] },
+    { id:'rs', name:'Repeat sprints', dose:[null,null,null,null,null,null,'3 sets of 6'], cue:'Goal line to the edge of the box and back. Sprint on every long beep.', t:'rs' }, MOB ] },
   engine: { name:'4x4', mins:['About 45 minutes'], off:'About 45 minutes', blurb:'The Norwegian 4x4. Run it, or use a bike or rower if your legs are cooked.', items:[ WARM,
     { id:'n4', name:'Norwegian 4x4', dose:['3 rounds: 3 minutes hard, 3 easy','3 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','4 rounds: 4 minutes hard, 3 easy','3 rounds: 4 minutes hard, 3 easy'], cue:"Hard means you can only get a few words out, but you could keep the same pace for every round. Easy is a slow jog. If you wear a strap, aim for 90 to 95% of your max.", q:'norwegian 4x4 interval training', t:'444' },
     { id:'cd', name:'Cool down', dose:'5 to 8 minutes', cue:'Jog, then walk.' }, MOB ] },
@@ -346,13 +350,18 @@ var S = {
     { id:'bp', name:'Bench press', dose:['2 x 6, 4 reps left','3 x 6, 3 reps left','3 x 5, 2 reps left','4 x 4, 2 reps left','4 x 5, 2 reps left','4 x 4, 2 reps left','2 x 5, 2 reps left'], cue:'Safeties on. Down slow, up fast.', q:'bench press technique', w:1, rest:120 },
     { id:'row', name:'One-arm row', dose:['2 x 8 each side','2 x 8 each side','3 x 8 each side','3 x 8 each side','4 x 8 each side','3 x 8 each side','2 x 8 each side'], cue:'Pull your elbow to your hip.', q:'one arm dumbbell row technique', w:1, rest:60 },
     { id:'rf', name:'Reverse fly', dose:['2 x 12','2 x 12','2 x 12','2 x 15','3 x 15','3 x 15','2 x 12'], cue:'Go light.', q:'dumbbell reverse fly technique', rest:60 },
+    { id:'cp', name:'Copenhagen plank', dose:[null,null,null,null,'2 x 8 each side','2 x 8 each side','1 x 8 each side'], cue:'Side plank with your top knee on the bench. Lift your hips.', q:'copenhagen plank bent knee' },
     { id:'db', name:'Dead bug', dose:'2 x 8 each side', cue:'Low back stays on the floor.', q:'dead bug exercise' },
     { id:'ca', name:'Farmer carry', dose:'3 trips', cue:'Heavy dumbbells, walk tall.', q:'farmer carry technique', rest:60 } ] },
   easy: { name:'EASY', mins:['20 to 50 minutes'], off:'25 to 50 minutes', blurb:'Your long run route. You should be able to talk the whole time.', items:[
-    { id:'er', name:'Easy run', dose:['20 minutes','25 minutes','25 minutes','30 minutes','25 minutes, add 5 a week up to 50','30 to 35 minutes, or pickup','25 minutes'], cue:'Slower than you think.' },
+    { id:'er', name:'Easy run', dose:[null,null,null,null,'25 minutes, add 5 a week up to 45','25 minutes','25 minutes'], cue:'Slower than you think.' },
     { id:'str2', name:'Strides', dose:'4, about 50 yards', cue:'Fast but relaxed. Not a sprint.', q:'running strides' }, MOB ] }
 };
-var ORDER = ['recover','strong','engine','upper','fast','easy'];
+S.pickup = { name:'PICKUP', mins:['About an hour'], off:'About an hour', blurb:'Your second hard cardio day. Small games work about as well as intervals, and they get you cutting and reacting.', items:[ WARM,
+  { id:'sg', name:'Small games', dose:'3v3 to 5v5, 4 rounds of 4 minutes', cue:'Small field, keep moving. Easy for 3 minutes between rounds.', t:'444' },
+  { id:'alt', name:'No one to play with?', dose:'15-15s, 2 sets of 8 minutes', cue:'Do these instead. 15 seconds hard, 15 easy, with 3 minutes between sets.', t:'15' }, MOB ] };
+var ORDER = ['recover','strong','engine','upper','fast','pickup','easy'];
+function shown() { return ORDER.filter(function (k) { return st.season === 'off' || (k !== 'pickup' && k !== 'easy'); }); }
 var STAGES = { in:['Step 1','Step 2','Step 3','Step 4'], off:['Build','Speed','Sharpen'] };
 var KEY = 'athlete-v1', st;
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
@@ -364,14 +373,17 @@ function weekKey() { var d = new Date(); d.setDate(d.getDate() - (d.getDay()+6)%
 function logged() { return st.log[weekKey()] || {}; }
 function stageIndex() { return st.season === 'off' ? 4 + st.block : st.step; }
 
+var OFF = [
+  ['engine','strong','upper','easy','fast','pickup'],
+  ['engine','strong','upper','recover','fast','pickup'],
+  ['recover','strong','engine','upper','fast']
+];
+function weekPlan() { return st.season === 'off' ? OFF[st.block] : st.step ? ['recover','strong','engine','upper','fast'] : ['recover','strong','upper','fast']; }
+
 function plan() {
   var d = new Date().getDay(), L = logged(), full = st.step > 0;
   if (st.season === 'off') {
-    var days = [
-      ['engine','strong','upper','recover','fast','easy'],
-      ['engine','strong','upper','recover','fast','easy'],
-      ['recover','strong','engine','upper','fast']
-    ][st.block], k = days[d - 1];
+    var days = OFF[st.block], k = days[d - 1];
     return k ? [k, 'Today is ' + S[k].name + '.'] : [days[0], d ? 'Off today. Friendly or pickup tomorrow.' : st.block === 2 ? 'Friendly or pickup today.' : 'Off today. ' + S[days[0]].name + ' tomorrow.'];
   }
   if (d === 1) return ['recover','Today is RECOVERY. Barely ran yesterday? Do the 4x4 instead.'];
@@ -406,8 +418,8 @@ function render() {
   $('today').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' }) + '. ' + plan()[1];
   $('title').textContent = s.name + (short ? ', short' : '');
   $('blurb').textContent = s.blurb;
-  seg('tabs', ORDER.map(function (k) { return [k, S[k].name]; }), cur, function (v) { cur = v; short = false; });
-  seg('season', [['in','In season'],['off','Off-season']], st.season, function (v) { st.season = v; });
+  seg('tabs', shown().map(function (k) { return [k, S[k].name]; }), cur, function (v) { cur = v; short = false; });
+  seg('season', [['in','In season'],['off','Off-season']], st.season, function (v) { st.season = v; cur = plan()[0]; short = false; });
   seg('stage', STAGES[st.season].map(function (n, x) { return [x, n]; }), off ? st.block : st.step, function (v) { if (off) st.block = v; else st.step = v; });
   $('length').hidden = !s.mins[1];
   seg('length', [[false,'Full'],[true,'Short']], short, function (v) { short = v; });
@@ -437,7 +449,7 @@ function render() {
   var total = Object.keys(st.log).filter(function (k) { return Object.keys(st.log[k]).length; }).length;
   $('weeks').textContent = total + (total === 1 ? ' week' : ' weeks') + ' trained. 45 in a year is great.';
   var chips = $('chips'); chips.textContent = '';
-  ORDER.forEach(function (k) { if (L[k] || (k !== 'easy' || off && st.block < 2) && (k !== 'engine' || off || st.step > 0)) chips.append(el('span', L[k] ? 'yes' : '', S[k].name + (L[k] ? ' done' : ''))); });
+  ORDER.forEach(function (k) { if (L[k] || weekPlan().indexOf(k) >= 0) chips.append(el('span', L[k] ? 'yes' : '', S[k].name + (L[k] ? ' done' : ''))); });
 }
 $('finish').onclick = function () {
   var wk = weekKey(), L = st.log[wk] = st.log[wk] || {};
@@ -452,12 +464,15 @@ function segments(kind, i) {
     var rounds = [3,3,4,4,4,4,3][i], work = i === 0 ? 180 : 240;
     for (r = 1; r <= rounds; r++) { out.push({ label:'HARD', s:work, hard:1, n:r, of:rounds }); if (r < rounds) out.push({ label:'Easy', s:180 }); }
   } else if (kind === '15') {
-    var n = i === 0 ? 4 : 8;
-    for (r = 1; r <= n; r++) out.push({ label:'HARD', s:15, hard:1, n:r, of:n }, { label:'Easy', s:15 });
+    var n = i === 0 ? 4 : i < 4 ? 8 : 16;
+    for (k = 0; k < (i < 4 ? 1 : 2); k++) {
+      if (k) out[out.length - 1] = { label:'Easy', s:180 };
+      for (r = 1; r <= n; r++) out.push({ label:'HARD', s:15, hard:1, n:r, of:n }, { label:'Easy', s:15 });
+    }
   } else if (kind === 'rs') {
-    for (k = 0; k < 2; k++) {
-      for (r = 1; r <= 5; r++) out.push({ label:'SPRINT', s:7, hard:1, n:r, of:5 }, { label:'Walk', s:23 });
-      if (!k) out[out.length - 1] = { label:'Rest', s:240 };
+    for (k = 0; k < 3; k++) {
+      for (r = 1; r <= 6; r++) out.push({ label:'SPRINT', s:7, hard:1, n:r, of:6 }, { label:'Walk', s:23 });
+      if (k < 2) out[out.length - 1] = { label:'Rest', s:240 };
     }
   } else if (kind === 'react') {
     var reps = i >= 5 ? 6 : 4;
@@ -548,9 +563,9 @@ $('rpause').onclick = function () {
 };
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) return;
-  if (run) { keepAwake(); if (!run.paused) run.c.resume(); } else if (weekKey() + new Date().getDay() !== shown) { location.reload(); }
+  if (run) { keepAwake(); if (!run.paused) run.c.resume(); } else if (weekKey() + new Date().getDay() !== openedOn) { location.reload(); }
 });
-var shown = weekKey() + new Date().getDay();
+var openedOn = weekKey() + new Date().getDay();
 $('hear').onclick = function () {
   var c = audio(), b = this, say = $('hearing'); b.disabled = true;
   SOUND.count(c, 3.2); SOUND.go(c, 3.2); SOUND.easy(c, 6); SOUND.end(c, 9);
