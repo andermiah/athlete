@@ -358,8 +358,8 @@ var S = {
     { id:'er', name:'Easy run', dose:[null,null,null,null,'25 minutes, add 5 a week up to 45','25 minutes','25 minutes'], cue:'Slower than you think.' },
     { id:'str2', name:'Strides', dose:'4, about 50 yards', cue:'Fast but relaxed. Not a sprint.', q:'running strides' }, MOB ] }
 };
-S.pickup = { name:'PICKUP', mins:['About an hour'], off:'About an hour', blurb:'Your second hard cardio day. Small games work about as well as intervals, and they get you cutting and reacting.', items:[ WARM,
-  { id:'sg', name:'Small games', dose:'3v3 to 5v5, 4 rounds of 4 minutes', cue:'Small field, keep moving. Easy for 3 minutes between rounds.', t:'444' },
+S.pickup = { name:'PICKUP', mins:['However long it goes'], off:'However long it goes', blurb:'Your second hard cardio day, and it gets you cutting and reacting.', items:[ WARM,
+  { id:'sg', name:'Pickup', dose:'Whatever game is on', cue:'Just play.' },
   { id:'alt', name:'No one to play with?', dose:'15-15s, 2 sets of 8 minutes', cue:'Do these instead. 15 seconds hard, 15 easy, with 3 minutes between sets.', t:'15' }, MOB ] };
 var ORDER = ['recover','strong','engine','upper','fast','pickup','easy'];
 function shown() { return ORDER.filter(function (k) { return st.season === 'off' || (k !== 'pickup' && k !== 'easy'); }); }
