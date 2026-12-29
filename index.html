@@ -58,6 +58,7 @@ nav a:hover { color:var(--ink); }
 .checks li:has(:checked) label { color:var(--soft); text-decoration:line-through; text-decoration-color:var(--box); }
 .dose { display:block; font-weight:500; color:var(--accent); }
 .cue { display:block; color:var(--soft); font-size:.9375rem; }
+.lines { white-space:pre-line; }
 .side { display:grid; justify-items:end; align-content:start; gap:.4rem; font-size:.9375rem; }
 .side input { width:6.5rem; padding:.25rem .5rem; border:1px solid var(--line); border-radius:.45rem; background:var(--paper); text-align:end; }
 .go { padding:.75rem 1.4rem; border:0; border-radius:.65rem; background:var(--accent); color:var(--paper); font-weight:600; }
@@ -106,10 +107,17 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
   <p class="metric"><b id="weeks"></b></p>
   <div class="done" id="chips"></div>
   <nav aria-label="Sections">
-    <a href="#session">Session</a><a href="#week">The week</a><a href="#odd">Weird weeks</a><a href="#steps">Steps</a><a href="#weights">Weights</a><a href="#warm">Warm-up</a><a href="#move">Moving well</a><a href="#off">Off-season</a><a href="#food">Food</a><a href="#sleep">Sleep</a><a href="#system">Actually doing it</a><a href="#why">Is this legit?</a><a href="#phone">On your phone</a>
+    <a href="#plan">My week</a><a href="#session">Session</a><a href="#week">Why this order</a><a href="#odd">Weird weeks</a><a href="#steps">Steps</a><a href="#weights">Weights</a><a href="#warm">Warm-up</a><a href="#move">Moving well</a><a href="#off">Off-season</a><a href="#food">Food</a><a href="#sleep">Sleep</a><a href="#system">Actually doing it</a><a href="#why">Is this legit?</a><a href="#phone">On your phone</a>
   </nav>
 </header>
 <main class="right">
+
+<section id="plan">
+  <h2>My soccer training week, in season</h2>
+  <ul class="checks" id="days"></ul>
+  <p>Warm up 10 min before the hard days. Stop lifts with 2 reps left in the tank. Sleep 9 hours.</p>
+  <p class="soft small">These are the Step 3 numbers. The session below follows the step you pick.</p>
+</section>
 
 <section id="session">
   <p class="soft" id="today"></p>
@@ -123,7 +131,7 @@ html:has(#run[open]) { overflow:hidden; scrollbar-gutter:auto; }
 </section>
 
 <section id="week">
-  <h2>The week, in season</h2>
+  <h2>Why the week goes in this order</h2>
   <div class="scroll"><table>
     <thead><tr><th>Day</th><th>You</th><th>Team</th><th>Why there</th></tr></thead>
     <tbody>
@@ -361,6 +369,16 @@ var S = {
 S.pickup = { name:'PICKUP', mins:['However long it goes'], off:'However long it goes', blurb:'Your second hard cardio day, and it gets you cutting and reacting.', items:[ WARM,
   { id:'sg', name:'Pickup', dose:'Whatever game is on', cue:'Just play.' },
   { id:'alt', name:'No one to play with?', dose:'15-15s, 2 sets of 8 minutes', cue:'Do these instead. 15 seconds hard, 15 easy, with 3 minutes between sets.', t:'15' }, MOB ] };
+// A day with a session shares its tick with that session's Done button.
+var WEEK = [
+  { day:'MON', name:'Recovery, 35 min', s:'recover', what:['20 min easy bike or walk, then stretch hips, groin, hamstrings, ankles'] },
+  { day:'TUE', name:'Leg day in the morning, team at night', s:'strong', what:['3 short sprints','Broad jumps 3x3','Squat 4x4','RDL 2x6','Bulgarians 3x6 each leg','Nordics 2x4','Copenhagen planks 2x6 each side','Calf raises'] },
+  { day:'WED', name:'Norwegian 4x4, 45 min', s:'engine', what:['4 min hard, 3 min easy, 4 rounds'] },
+  { day:'THU', name:'Upper in the morning, team at night', s:'upper', what:['Pull-ups 2 sets','Overhead press 2x8','Bench 3x5','Rows 3x8 each side','Reverse flies 2x12','Dead bugs, farmer carries'] },
+  { day:'FRI', name:'Speed, 40 min', s:'fast', what:['Hurdle hops and side bounds','3 sprints of 18 yards, all out','2 flying sprints','Cuts, 2 each side','Rest a lot. It should feel fast, not tiring'] },
+  { day:'SAT', name:'Off', what:['Eat a lot of carbs'] },
+  { day:'SUN', name:'Game', what:[] }
+];
 var ORDER = ['recover','strong','engine','upper','fast','pickup','easy'];
 function shown() { return ORDER.filter(function (k) { return st.season === 'off' || (k !== 'pickup' && k !== 'easy'); }); }
 var STAGES = { in:['Step 1','Step 2','Step 3','Step 4'], off:['Build','Speed','Sharpen'] };
@@ -413,7 +431,29 @@ function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.cl
 function cueLink(it) { var c = el('span','cue'), a = el('a','',it.cue); a.href = it.link; c.append(a); return c; }
 function mmss(s) { return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
+function setDone(k, on) {
+  var wk = weekKey(), L = st.log[wk] = st.log[wk] || {};
+  if (on) L[k] = iso(new Date()); else delete L[k];
+  save(); render();
+}
+function renderWeek() {
+  var ul = $('days'), wk = weekKey(), L = logged(), ticks = st.ticks[wk] || {};
+  ul.textContent = '';
+  WEEK.forEach(function (d) {
+    var id = 'day-' + d.day, li = el('li'), box = el('input'), mid = el('div'), lab = el('label', '', d.day + ' - ' + d.name);
+    box.type = 'checkbox'; box.id = lab.htmlFor = id; box.checked = !!(d.s ? L[d.s] : ticks[id]);
+    box.onchange = function () {
+      if (d.s) { setDone(d.s, box.checked); $(id).focus(); }
+      else { (st.ticks[wk] = st.ticks[wk] || {})[id] = box.checked; save(); }
+    };
+    mid.append(lab);
+    if (d.what.length) mid.append(el('span', 'cue lines', d.what.join('\n')));
+    li.append(box, mid); ul.append(li);
+  });
+}
+
 function render() {
+  renderWeek();
   var off = st.season === 'off', i = stageIndex(), s = S[cur], wk = weekKey(), L = logged();
   if (!s.mins[1]) short = false;
   $('today').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' }) + '. ' + plan()[1];
@@ -452,11 +492,7 @@ function render() {
   var chips = $('chips'); chips.textContent = '';
   ORDER.forEach(function (k) { if (L[k] || weekPlan().indexOf(k) >= 0) chips.append(el('span', L[k] ? 'yes' : '', S[k].name + (L[k] ? ' done' : ''))); });
 }
-$('finish').onclick = function () {
-  var wk = weekKey(), L = st.log[wk] = st.log[wk] || {};
-  if (L[cur]) delete L[cur]; else L[cur] = iso(new Date());
-  save(); render();
-};
+$('finish').onclick = function () { setDone(cur, !logged()[cur]); };
 
 // Timer. A segment is { label, s: seconds, hard, turn }.
 function segments(kind, i) {
